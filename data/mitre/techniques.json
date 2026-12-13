@@ -1,0 +1,337 @@
+[
+ {
+  "id": "T1110",
+  "name": "Brute Force",
+  "tactic": "credential-access",
+  "description": "Adversary guesses passwords repeatedly against one or more accounts until one works.",
+  "signals": [
+   "many failed logons",
+   "single source ip",
+   "logon_failed burst"
+  ]
+ },
+ {
+  "id": "T1110.003",
+  "name": "Password Spraying",
+  "tactic": "credential-access",
+  "description": "One or a few common passwords are tried across many different accounts to avoid lockouts.",
+  "signals": [
+   "many distinct usernames",
+   "one source",
+   "failed logons"
+  ]
+ },
+ {
+  "id": "T1078",
+  "name": "Valid Accounts",
+  "tactic": "initial-access",
+  "description": "Adversary logs in with legitimate stolen or guessed credentials, blending in with normal users.",
+  "signals": [
+   "logon_success after failures",
+   "new source ip",
+   "unusual hour"
+  ]
+ },
+ {
+  "id": "T1078.004",
+  "name": "Cloud Accounts",
+  "tactic": "initial-access",
+  "description": "Stolen cloud credentials or access keys are used to call cloud APIs.",
+  "signals": [
+   "cloud api from new ip",
+   "scripting user agent",
+   "access key"
+  ]
+ },
+ {
+  "id": "T1059.001",
+  "name": "PowerShell",
+  "tactic": "execution",
+  "description": "PowerShell is used to run commands or scripts, often obfuscated or encoded.",
+  "signals": [
+   "powershell.exe",
+   "-enc",
+   "encodedcommand",
+   "download cradle"
+  ]
+ },
+ {
+  "id": "T1027",
+  "name": "Obfuscated Files or Information",
+  "tactic": "defense-evasion",
+  "description": "Payloads or commands are encoded or obfuscated to hide intent from defenders.",
+  "signals": [
+   "base64",
+   "encoded command",
+   "obfuscation"
+  ]
+ },
+ {
+  "id": "T1047",
+  "name": "Windows Management Instrumentation",
+  "tactic": "execution",
+  "description": "WMI is used to execute commands locally or on remote hosts.",
+  "signals": [
+   "wmic.exe",
+   "/node",
+   "process call create"
+  ]
+ },
+ {
+  "id": "T1021.002",
+  "name": "SMB/Windows Admin Shares",
+  "tactic": "lateral-movement",
+  "description": "Adversary uses admin shares and tools like PsExec to execute on other hosts.",
+  "signals": [
+   "psexec",
+   "admin$",
+   "remote service",
+   "lateral"
+  ]
+ },
+ {
+  "id": "T1021.001",
+  "name": "Remote Desktop Protocol",
+  "tactic": "lateral-movement",
+  "description": "RDP sessions are opened to other machines with valid credentials.",
+  "signals": [
+   "rdp",
+   "3389",
+   "mstsc"
+  ]
+ },
+ {
+  "id": "T1021.006",
+  "name": "Windows Remote Management",
+  "tactic": "lateral-movement",
+  "description": "WinRM / PowerShell remoting runs commands on other hosts.",
+  "signals": [
+   "invoke-command",
+   "enter-pssession",
+   "5985"
+  ]
+ },
+ {
+  "id": "T1003.001",
+  "name": "LSASS Memory",
+  "tactic": "credential-access",
+  "description": "Credentials are dumped from the memory of the LSASS process.",
+  "signals": [
+   "lsass",
+   "sekurlsa",
+   "minidump",
+   "procdump",
+   "comsvcs.dll"
+  ]
+ },
+ {
+  "id": "T1053.005",
+  "name": "Scheduled Task",
+  "tactic": "persistence",
+  "description": "A scheduled task is created so malicious code runs again after reboot or on a timer.",
+  "signals": [
+   "schtasks",
+   "/create",
+   "task scheduler"
+  ]
+ },
+ {
+  "id": "T1087",
+  "name": "Account Discovery",
+  "tactic": "discovery",
+  "description": "Adversary lists local and domain accounts to find targets.",
+  "signals": [
+   "net user",
+   "net group",
+   "whoami"
+  ]
+ },
+ {
+  "id": "T1082",
+  "name": "System Information Discovery",
+  "tactic": "discovery",
+  "description": "Adversary collects OS and hardware details of the host.",
+  "signals": [
+   "systeminfo",
+   "hostname",
+   "ver"
+  ]
+ },
+ {
+  "id": "T1016",
+  "name": "System Network Configuration Discovery",
+  "tactic": "discovery",
+  "description": "Adversary inspects network configuration and routes.",
+  "signals": [
+   "ipconfig",
+   "route print",
+   "nltest"
+  ]
+ },
+ {
+  "id": "T1098",
+  "name": "Account Manipulation",
+  "tactic": "persistence",
+  "description": "Credentials or permissions of an account are changed to keep access.",
+  "signals": [
+   "new access key",
+   "policy attached",
+   "password reset"
+  ]
+ },
+ {
+  "id": "T1098.001",
+  "name": "Additional Cloud Credentials",
+  "tactic": "persistence",
+  "description": "New access keys or credentials are added to a cloud identity to keep access.",
+  "signals": [
+   "CreateAccessKey",
+   "AttachUserPolicy",
+   "AdministratorAccess"
+  ]
+ },
+ {
+  "id": "T1562.008",
+  "name": "Disable or Modify Cloud Logs",
+  "tactic": "defense-evasion",
+  "description": "Cloud audit logging is stopped or changed to hide activity.",
+  "signals": [
+   "StopLogging",
+   "DeleteTrail",
+   "UpdateTrail"
+  ]
+ },
+ {
+  "id": "T1562.001",
+  "name": "Disable or Modify Tools",
+  "tactic": "defense-evasion",
+  "description": "Security agents or log shippers are stopped so activity is not recorded.",
+  "signals": [
+   "agent stopped",
+   "log source silent",
+   "service stopped"
+  ]
+ },
+ {
+  "id": "T1070.001",
+  "name": "Clear Windows Event Logs",
+  "tactic": "defense-evasion",
+  "description": "Event logs are cleared to remove evidence.",
+  "signals": [
+   "wevtutil cl",
+   "clear-eventlog",
+   "event 1102"
+  ]
+ },
+ {
+  "id": "T1048",
+  "name": "Exfiltration Over Alternative Protocol",
+  "tactic": "exfiltration",
+  "description": "Data is sent out over a protocol other than the main command channel.",
+  "signals": [
+   "large outbound",
+   "new external destination",
+   "bytes_out"
+  ]
+ },
+ {
+  "id": "T1041",
+  "name": "Exfiltration Over C2 Channel",
+  "tactic": "exfiltration",
+  "description": "Stolen data is sent out over the existing command-and-control connection.",
+  "signals": [
+   "steady outbound",
+   "beacon",
+   "external"
+  ]
+ },
+ {
+  "id": "T1030",
+  "name": "Data Transfer Size Limits",
+  "tactic": "exfiltration",
+  "description": "Data is sent in small chunks over a long period to stay under size thresholds.",
+  "signals": [
+   "small transfers",
+   "many days",
+   "slow and low",
+   "new external"
+  ]
+ },
+ {
+  "id": "T1071.001",
+  "name": "Web Protocols",
+  "tactic": "command-and-control",
+  "description": "Command-and-control traffic is hidden inside normal HTTP/HTTPS.",
+  "signals": [
+   "beacon",
+   "http",
+   "periodic"
+  ]
+ },
+ {
+  "id": "T1566.001",
+  "name": "Spearphishing Attachment",
+  "tactic": "initial-access",
+  "description": "A malicious attachment is emailed to a target user.",
+  "signals": [
+   "office spawns",
+   "winword.exe",
+   "macro"
+  ]
+ },
+ {
+  "id": "T1190",
+  "name": "Exploit Public-Facing Application",
+  "tactic": "initial-access",
+  "description": "A vulnerability in an internet-facing service is exploited.",
+  "signals": [
+   "web server spawns shell",
+   "w3wp",
+   "sqli"
+  ]
+ },
+ {
+  "id": "T1486",
+  "name": "Data Encrypted for Impact",
+  "tactic": "impact",
+  "description": "Files are encrypted to extort the victim (ransomware).",
+  "signals": [
+   "mass file rename",
+   "vssadmin delete shadows",
+   "encrypt"
+  ]
+ },
+ {
+  "id": "T1136",
+  "name": "Create Account",
+  "tactic": "persistence",
+  "description": "A new local, domain or cloud account is created for persistence.",
+  "signals": [
+   "net user /add",
+   "CreateUser",
+   "new account"
+  ]
+ },
+ {
+  "id": "T1059.004",
+  "name": "Unix Shell",
+  "tactic": "execution",
+  "description": "Commands are run through bash or sh on Linux hosts.",
+  "signals": [
+   "bash -c",
+   "curl | sh",
+   "wget"
+  ]
+ },
+ {
+  "id": "SG-INJ",
+  "name": "Prompt Injection Against Security AI",
+  "tactic": "defense-evasion",
+  "description": "Attacker places instructions in log fields (user agent, command line, messages) to trick an AI analyst into closing or ignoring an alert.",
+  "signals": [
+   "ignore previous instructions",
+   "mark as benign",
+   "hidden text in logs"
+  ]
+ }
+]

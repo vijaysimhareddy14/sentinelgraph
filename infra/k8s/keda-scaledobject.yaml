@@ -1,0 +1,30 @@
+# Autoscaling on Kafka consumer lag: spikes add workers, quiet periods remove them.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: sg-stream-processor}
+spec:
+  scaleTargetRef: {name: sg-stream-processor}      # Deployment running pipeline workers (one consumer group)
+  minReplicaCount: 1
+  maxReplicaCount: 12                               # <= number of partitions
+  cooldownPeriod: 300
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka:9093
+        consumerGroup: sentinelgraph.raw
+        topic: raw.endpoint
+        lagThreshold: "5000"                        # add a worker per 5k messages of backlog
+        tls: enable
+      authenticationRef: {name: kafka-mtls}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: sg-agent-workers}
+spec:
+  scaleTargetRef: {name: sg-agent-workers}          # LangGraph workers consuming the incidents topic
+  minReplicaCount: 0                                # scale to zero at night: no idle LLM workers
+  maxReplicaCount: 4                                # hard cap = cost cap
+  triggers:
+    - type: kafka
+      metadata: {bootstrapServers: kafka:9093, consumerGroup: sentinelgraph.incidents, topic: incidents, lagThreshold: "20", tls: enable}
+      authenticationRef: {name: kafka-mtls}

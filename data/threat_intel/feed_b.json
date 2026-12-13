@@ -1,0 +1,50 @@
+{
+ "185.220.101.47": {
+  "malicious": true,
+  "tags": [
+   "tor"
+  ]
+ },
+ "45.155.205.233": {
+  "malicious": true,
+  "tags": [
+   "scanner"
+  ]
+ },
+ "193.42.33.14": {
+  "malicious": true,
+  "tags": [
+   "cobalt-strike"
+  ]
+ },
+ "103.77.192.10": {
+  "malicious": true,
+  "tags": [
+   "bruteforce"
+  ]
+ },
+ "91.240.118.172": {
+  "malicious": true,
+  "tags": [
+   "c2"
+  ]
+ },
+ "198.51.100.23": {
+  "malicious": false,
+  "tags": [
+   "vpn"
+  ]
+ },
+ "203.0.113.50": {
+  "malicious": false,
+  "tags": [
+   "qualys"
+  ]
+ },
+ "162.125.6.18": {
+  "malicious": false,
+  "tags": [
+   "dropbox"
+  ]
+ }
+}

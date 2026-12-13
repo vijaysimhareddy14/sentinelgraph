@@ -1,0 +1,13 @@
+# Lite profile in Docker: just the API (in-memory bus, DuckDB, networkx). ~1 GB RAM.
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      SG_PROFILE: lite
+      SG_DEMO: "1"
+      SG_LLM_PROVIDER: ${SG_LLM_PROVIDER:-offline}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SG_OLLAMA_URL: ${SG_OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts: ["host.docker.internal:host-gateway"]

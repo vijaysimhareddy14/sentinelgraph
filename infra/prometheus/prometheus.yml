@@ -1,0 +1,5 @@
+global: {scrape_interval: 15s}
+scrape_configs:
+  - job_name: sentinelgraph
+    metrics_path: /metrics
+    static_configs: [{targets: ["host.docker.internal:8000", "api:8000"]}]

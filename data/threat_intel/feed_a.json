@@ -1,0 +1,53 @@
+{
+ "185.220.101.47": {
+  "score": 95,
+  "tags": [
+   "tor-exit",
+   "bruteforce"
+  ]
+ },
+ "45.155.205.233": {
+  "score": 90,
+  "tags": [
+   "scanner",
+   "bruteforce"
+  ]
+ },
+ "193.42.33.14": {
+  "score": 88,
+  "tags": [
+   "c2",
+   "exfil"
+  ]
+ },
+ "103.77.192.10": {
+  "score": 72,
+  "tags": [
+   "spray"
+  ]
+ },
+ "91.240.118.172": {
+  "score": 80,
+  "tags": [
+   "c2"
+  ]
+ },
+ "198.51.100.23": {
+  "score": 5,
+  "tags": [
+   "corporate-vpn"
+  ]
+ },
+ "203.0.113.50": {
+  "score": 0,
+  "tags": [
+   "internal-scanner"
+  ]
+ },
+ "162.125.6.18": {
+  "score": 0,
+  "tags": [
+   "saas-storage"
+  ]
+ }
+}

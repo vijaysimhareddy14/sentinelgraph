@@ -1,0 +1,50 @@
+title: AWS - new access key or admin policy attached
+id: sg-cloud-001
+status: stable
+level: high
+tags: [attack.persistence, attack.t1098.001, attack.privilege_escalation]
+logsource: {category: api_activity, product: aws}
+detection:
+  sel_key:
+    api: CreateAccessKey
+  sel_admin:
+    api: [AttachUserPolicy, PutUserPolicy, AttachRolePolicy]
+    command_line|contains: AdministratorAccess
+  condition: 1 of sel_*
+---
+title: AWS - CloudTrail logging disabled
+id: sg-cloud-002
+status: stable
+level: critical
+tags: [attack.defense_evasion, attack.t1562.008]
+logsource: {category: api_activity, product: aws}
+detection:
+  selection:
+    api: [StopLogging, DeleteTrail, UpdateTrail, PutEventSelectors]
+  condition: selection
+---
+title: AWS - console/API use from a scripting user agent
+id: sg-cloud-003
+status: experimental
+level: low
+tags: [attack.initial_access, attack.t1078.004]
+logsource: {category: api_activity, product: aws}
+detection:
+  selection:
+    user_agent|contains: [python-requests, curl/, Go-http-client, kali]
+  condition: selection
+---
+title: Large outbound transfer to an external address
+id: sg-net-001
+status: stable
+level: high
+tags: [attack.exfiltration, attack.t1048]
+logsource: {category: network_activity}
+detection:
+  selection:
+    bytes_out|gte: 50000000
+  internal:
+    - dst_ip|cidr: 10.0.0.0/8
+    - dst_ip|cidr: 172.16.0.0/12
+    - dst_ip|cidr: 192.168.0.0/16
+  condition: selection and not internal

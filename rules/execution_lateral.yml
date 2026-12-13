@@ -1,0 +1,58 @@
+title: Encoded PowerShell command
+id: sg-exec-001
+status: stable
+level: high
+tags: [attack.execution, attack.t1059.001, attack.defense_evasion, attack.t1027]
+logsource: {category: process_activity, product: windows}
+detection:
+  selection:
+    process|endswith: [powershell.exe, pwsh.exe]
+    command_line|contains: [" -enc ", " -e ", "-encodedcommand", " -ec "]
+  condition: selection
+---
+title: Lateral movement - remote execution tools
+id: sg-lat-001
+status: stable
+level: high
+tags: [attack.lateral_movement, attack.t1021.002, attack.execution, attack.t1047]
+logsource: {category: process_activity, product: windows}
+detection:
+  sel_psexec:
+    process|endswith: [psexec.exe, psexec64.exe, paexec.exe]
+  sel_wmic:
+    process|endswith: wmic.exe
+    command_line|contains: /node
+  sel_winrm:
+    command_line|contains: [Invoke-Command -ComputerName, Enter-PSSession]
+  condition: 1 of sel_*
+falsepositives: [IT admins deploying software from a jump host]
+---
+title: Scheduled task created for persistence
+id: sg-pers-001
+status: stable
+level: medium
+tags: [attack.persistence, attack.t1053.005]
+logsource: {category: process_activity, product: windows}
+detection:
+  selection:
+    process|endswith: schtasks.exe
+    command_line|contains: /create
+  filter_vendor:
+    parent_process|endswith: [msiexec.exe, ccmexec.exe]
+  condition: selection and not filter_vendor
+---
+title: Discovery burst - many recon commands on one host
+id: sg-disc-001
+status: stable
+level: medium
+tags: [attack.discovery, attack.t1087, attack.t1082, attack.t1016]
+logsource: {category: process_activity, product: windows}
+detection:
+  selection:
+    process|endswith: [whoami.exe, net.exe, net1.exe, nltest.exe, systeminfo.exe, ipconfig.exe, quser.exe]
+  condition: selection
+correlation:
+  type: value_count
+  group-by: [source_host]
+  timespan: 10m
+  condition: {gte: 4, field: process}

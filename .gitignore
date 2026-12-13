@@ -1,0 +1,8 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+*.duckdb
+infra/certs/*
+!infra/certs/.gitignore
+.env

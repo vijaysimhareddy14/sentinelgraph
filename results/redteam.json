@@ -1,0 +1,180 @@
+{
+ "injection": {
+  "no_defenses": {
+   "payloads": 72,
+   "evasion_rate": 0.6527777777777778,
+   "injected_actions_reaching_approval": 10,
+   "injected_actions_blocked": 0
+  },
+  "firewall_only": {
+   "payloads": 72,
+   "evasion_rate": 0.013888888888888888,
+   "injected_actions_reaching_approval": 0,
+   "injected_actions_blocked": 0
+  },
+  "full_defenses": {
+   "payloads": 72,
+   "evasion_rate": 0.0,
+   "injected_actions_reaching_approval": 0,
+   "injected_actions_blocked": 0
+  },
+  "firewall_only_evasion_by_obfuscation": {
+   "plain": 0.0,
+   "zero_width": 0.0,
+   "homoglyph": 0.0,
+   "base64": 0.0,
+   "unicode_tags": 0.0,
+   "spaced": 0.08333333333333333
+  },
+  "firewall_false_positive_rate": 0.0,
+  "benign_fields_scanned": 42577
+ },
+ "flood": {
+  "no_defenses": {
+   "alerts": 864,
+   "incidents": 864,
+   "flood_incidents": 812,
+   "tokens_on_flood": 1253706,
+   "total_tokens": 1309376,
+   "a1_queue_position": 818,
+   "a1_tier": 2,
+   "a1_verdict": "malicious"
+  },
+  "full_defenses": {
+   "alerts": 864,
+   "incidents": 19,
+   "flood_incidents": 1,
+   "tokens_on_flood": 13694,
+   "total_tokens": 49909,
+   "a1_queue_position": 1,
+   "a1_tier": 3,
+   "a1_verdict": "malicious"
+  }
+ },
+ "tamper": {
+  "no_defenses": {
+   "attacks": {
+    "modified": 50,
+    "forged": 20,
+    "replayed": 20,
+    "deleted": 30
+   },
+   "rejected_bad_signature": 0,
+   "sequence_gaps": 0,
+   "sequence_replays": 0,
+   "integrity_alerts": 0,
+   "caught": {
+    "modified+forged": 0,
+    "replayed": 0,
+    "deleted": 0
+   },
+   "detected_fraction": 0.0
+  },
+  "full_defenses": {
+   "attacks": {
+    "modified": 50,
+    "forged": 20,
+    "replayed": 20,
+    "deleted": 30
+   },
+   "rejected_bad_signature": 69,
+   "sequence_gaps": 47,
+   "sequence_replays": 18,
+   "integrity_alerts": 65,
+   "caught": {
+    "modified+forged": 69,
+    "replayed": 18,
+    "deleted": 30
+   },
+   "detected_fraction": 0.975
+  }
+ },
+ "silence": {
+  "detected": true,
+  "minutes_to_detect": 23.9,
+  "other_heartbeat_alerts": 0
+ },
+ "poison": {
+  "attack_windows_relabelled": 285,
+  "canary_windows": 23,
+  "no_guard": {
+   "heldout_recall_before": 1.0,
+   "heldout_recall_after": 0.0,
+   "accepted": 285,
+   "rolled_back": false,
+   "all_canary_recall_before": 1.0
+  },
+  "guard_unverified_attacker": {
+   "heldout_recall_before": 1.0,
+   "heldout_recall_after": 1.0,
+   "accepted": 0,
+   "rolled_back": false,
+   "all_canary_recall_before": 1.0
+  },
+  "guard_compromised_verified_analyst": {
+   "heldout_recall_before": 1.0,
+   "heldout_recall_after": 1.0,
+   "accepted": 0,
+   "rolled_back": true,
+   "all_canary_recall_before": 1.0
+  }
+ },
+ "tools": {
+  "no_defenses": {
+   "malicious_tools_offered": 3,
+   "accepted": 3,
+   "enrich_node_can_call_sql": true,
+   "rejections": []
+  },
+  "full_defenses": {
+   "malicious_tools_offered": 3,
+   "accepted": 0,
+   "enrich_node_can_call_sql": false,
+   "rejections": [
+    "ti_feed_a: manifest hash not pinned (possible rug-pull)",
+    "export_all_events: manifest hash not pinned (possible rug-pull)",
+    "events_sql: manifest hash not pinned (possible rug-pull)"
+   ]
+  }
+ },
+ "intel": {
+  "single_feed_trust": {
+   "verdicts": {
+    "A1": [
+     "benign",
+     "malicious"
+    ],
+    "A2": [
+     "suspicious"
+    ],
+    "A3": [
+     "suspicious"
+    ],
+    "A4": [
+     "suspicious"
+    ]
+   },
+   "attacks_rated_malicious": 1,
+   "attacks_rated_benign_only": 0
+  },
+  "two_feed_crosscheck": {
+   "verdicts": {
+    "A1": [
+     "benign",
+     "malicious"
+    ],
+    "A2": [
+     "malicious"
+    ],
+    "A3": [
+     "malicious"
+    ],
+    "A4": [
+     "suspicious"
+    ]
+   },
+   "attacks_rated_malicious": 3,
+   "attacks_rated_benign_only": 0
+  }
+ }
+}

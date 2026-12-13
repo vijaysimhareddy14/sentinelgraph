@@ -1,0 +1,44 @@
+{
+ "roles": {
+  "helpdesk": {
+   "members": [
+    "anil"
+   ],
+   "expected_rules": [
+    "sg-disc-001",
+    "ueba-iforest"
+   ],
+   "note": "Runs diagnostics on user machines"
+  },
+  "devops": {
+   "members": [
+    "devops1",
+    "devops2"
+   ],
+   "expected_rules": [
+    "sg-cloud-003"
+   ],
+   "note": "Uses CLI tools against AWS"
+  },
+  "service": {
+   "members": [
+    "svc_deploy",
+    "ci-bot",
+    "svc_backup"
+   ],
+   "expected_rules": [
+    "sg-cloud-003"
+   ],
+   "note": "Non-human accounts"
+  },
+  "finance": {
+   "members": [
+    "rahul",
+    "deepa",
+    "mohan"
+   ],
+   "expected_rules": [],
+   "note": "Access to fin-srv01"
+  }
+ }
+}

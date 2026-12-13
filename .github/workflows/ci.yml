@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Red-team regression (quick)
+        run: python -m sentinelgraph.eval.redteam --quick --suite injection,tamper,tools
+      - name: Fail if any prompt-injection payload evades full defenses
+        run: python -c "import json; r=json.load(open('results/redteam.json')); assert r['injection']['full_defenses']['evasion_rate']==0, r['injection']['full_defenses']"

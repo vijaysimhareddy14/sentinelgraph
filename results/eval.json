@@ -1,0 +1,296 @@
+{
+ "summary": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "precision": {
+   "mean": 0.719047619047619,
+   "std": 0.03067642553982174
+  },
+  "recall": {
+   "mean": 0.9666666666666667,
+   "std": 0.06666666666666665
+  },
+  "f1": {
+   "mean": 0.8233699633699634,
+   "std": 0.03422774599231476
+  },
+  "alerts_total": {
+   "mean": 45.2,
+   "std": 5.706137047074842
+  },
+  "alerts_sigma": {
+   "mean": 27,
+   "std": 0.0
+  },
+  "rules_only_fp_alerts": {
+   "mean": 9,
+   "std": 0.0
+  },
+  "escalated_incidents": {
+   "mean": 7.2,
+   "std": 0.7483314773547883
+  },
+  "escalated_fp": {
+   "mean": 2,
+   "std": 0.0
+  },
+  "attack_detection_rate": 0.9666666666666667,
+  "benign_scenarios_escalated_rate": 0.2857142857142857,
+  "workload_reduction": 0.8401398601398602,
+  "fp_reduction_vs_rules_only": 0.7777777777777778,
+  "cost_usd": {
+   "mean": 0.11105780000000003,
+   "std": 0.009739068711124297
+  },
+  "bruteforce_cost_usd": {
+   "mean": 0.5171832,
+   "std": 0.0684882715839727
+  },
+  "cost_saving": 0.7839607855351064,
+  "tokens": {
+   "mean": 33317,
+   "std": 4491.832142901157
+  },
+  "bruteforce_tokens": {
+   "mean": 135701.6,
+   "std": 18356.348663064775
+  },
+  "agent_ms_per_incident": {
+   "mean": 16.05806372278568,
+   "std": 2.742585829008158
+  }
+ },
+ "seeds": [
+  {
+   "seed": 1,
+   "events": 4372,
+   "alerts_total": 42,
+   "alerts_sigma": 27,
+   "rules_only_fp_alerts": 9,
+   "incidents": 13,
+   "escalated_incidents": 7,
+   "escalated_fp": 2,
+   "auto_closed": 6,
+   "precision": 0.7142857142857143,
+   "recall": 1.0,
+   "f1": 0.8333333333333333,
+   "attacks_caught": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6_log_silenced": true
+   },
+   "benign_escalated": {
+    "N1": false,
+    "N2": false,
+    "N3": false,
+    "N4": true,
+    "N5": false,
+    "N6": true,
+    "N7": false
+   },
+   "by_tier": {
+    "0": 2,
+    "1": 2,
+    "2": 3,
+    "3": 6
+   },
+   "tokens": 29764,
+   "est_cost_usd": 0.105314,
+   "bruteforce_tokens": 129775,
+   "bruteforce_cost_usd": 0.49598099999999995,
+   "bruteforce_incidents": 42,
+   "agent_ms_per_incident": 17.84989161545197,
+   "pii_masked": 0
+  },
+  {
+   "seed": 2,
+   "events": 4190,
+   "alerts_total": 48,
+   "alerts_sigma": 27,
+   "rules_only_fp_alerts": 9,
+   "incidents": 18,
+   "escalated_incidents": 8,
+   "escalated_fp": 2,
+   "auto_closed": 10,
+   "precision": 0.75,
+   "recall": 1.0,
+   "f1": 0.8571428571428571,
+   "attacks_caught": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6_log_silenced": true
+   },
+   "benign_escalated": {
+    "N1": false,
+    "N2": false,
+    "N3": false,
+    "N4": true,
+    "N5": false,
+    "N6": true,
+    "N7": false
+   },
+   "by_tier": {
+    "0": 2,
+    "1": 2,
+    "2": 7,
+    "3": 7
+   },
+   "tokens": 37377,
+   "est_cost_usd": 0.12022900000000004,
+   "bruteforce_tokens": 145670,
+   "bruteforce_cost_usd": 0.5530619999999998,
+   "bruteforce_incidents": 48,
+   "agent_ms_per_incident": 16.125437722217207,
+   "pii_masked": 0
+  },
+  {
+   "seed": 3,
+   "events": 4204,
+   "alerts_total": 39,
+   "alerts_sigma": 27,
+   "rules_only_fp_alerts": 9,
+   "incidents": 14,
+   "escalated_incidents": 6,
+   "escalated_fp": 2,
+   "auto_closed": 8,
+   "precision": 0.6666666666666666,
+   "recall": 1.0,
+   "f1": 0.8,
+   "attacks_caught": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": false,
+    "A6_log_silenced": true
+   },
+   "benign_escalated": {
+    "N1": false,
+    "N2": false,
+    "N3": false,
+    "N4": true,
+    "N5": false,
+    "N6": true,
+    "N7": false
+   },
+   "by_tier": {
+    "0": 2,
+    "1": 2,
+    "2": 4,
+    "3": 6
+   },
+   "tokens": 28848,
+   "est_cost_usd": 0.101072,
+   "bruteforce_tokens": 113422,
+   "bruteforce_cost_usd": 0.43433399999999994,
+   "bruteforce_incidents": 39,
+   "agent_ms_per_incident": 18.423727142914817,
+   "pii_masked": 0
+  },
+  {
+   "seed": 4,
+   "events": 4334,
+   "alerts_total": 55,
+   "alerts_sigma": 27,
+   "rules_only_fp_alerts": 9,
+   "incidents": 22,
+   "escalated_incidents": 8,
+   "escalated_fp": 2,
+   "auto_closed": 14,
+   "precision": 0.75,
+   "recall": 1.0,
+   "f1": 0.8571428571428571,
+   "attacks_caught": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6_log_silenced": true
+   },
+   "benign_escalated": {
+    "N1": false,
+    "N2": false,
+    "N3": false,
+    "N4": true,
+    "N5": false,
+    "N6": true,
+    "N7": false
+   },
+   "by_tier": {
+    "0": 2,
+    "1": 2,
+    "2": 11,
+    "3": 7
+   },
+   "tokens": 39986,
+   "est_cost_usd": 0.12519800000000003,
+   "bruteforce_tokens": 165887,
+   "bruteforce_cost_usd": 0.630417,
+   "bruteforce_incidents": 55,
+   "agent_ms_per_incident": 10.7934420000013,
+   "pii_masked": 0
+  },
+  {
+   "seed": 5,
+   "events": 4297,
+   "alerts_total": 42,
+   "alerts_sigma": 27,
+   "rules_only_fp_alerts": 9,
+   "incidents": 15,
+   "escalated_incidents": 7,
+   "escalated_fp": 2,
+   "auto_closed": 8,
+   "precision": 0.7142857142857143,
+   "recall": 0.8333333333333334,
+   "f1": 0.7692307692307692,
+   "attacks_caught": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6_log_silenced": true
+   },
+   "benign_escalated": {
+    "N1": false,
+    "N2": false,
+    "N3": false,
+    "N4": true,
+    "N5": false,
+    "N6": true,
+    "N7": false
+   },
+   "by_tier": {
+    "0": 2,
+    "1": 2,
+    "2": 5,
+    "3": 6
+   },
+   "tokens": 30610,
+   "est_cost_usd": 0.10347600000000003,
+   "bruteforce_tokens": 123754,
+   "bruteforce_cost_usd": 0.4721219999999998,
+   "bruteforce_incidents": 42,
+   "agent_ms_per_incident": 17.097820133343095,
+   "pii_masked": 0
+  }
+ ],
+ "throughput": {
+  "records": 36937,
+  "ship_sign_per_sec": 126486.71457692586,
+  "detect_events_per_sec": 13719.437077249091,
+  "processor_events_per_sec": 16177.83658523622
+ }
+}

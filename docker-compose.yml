@@ -1,0 +1,79 @@
+# Full profile: Kafka (mutual TLS) + ClickHouse + Neo4j + Postgres/pgvector + Prometheus + Grafana + API.
+# 1) ./scripts/gen_certs.sh     2) docker compose up -d     3) SG_PROFILE=full sentinelgraph serve
+# RAM: ~12-16 GB. On 8 GB machines use the lite profile (no Docker needed) or `docker compose -f docker-compose.lite.yml up`.
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    ports: ["9093:9093"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: SSL://:9093,CONTROLLER://:9094
+      KAFKA_ADVERTISED_LISTENERS: SSL://localhost:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: SSL:SSL,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9094
+      KAFKA_INTER_BROKER_LISTENER_NAME: SSL
+      KAFKA_SSL_CLIENT_AUTH: required                 # mutual TLS: unsigned clients cannot connect
+      KAFKA_SSL_KEYSTORE_TYPE: PEM
+      KAFKA_SSL_KEYSTORE_LOCATION: /certs/broker.pem
+      KAFKA_SSL_TRUSTSTORE_TYPE: PEM
+      KAFKA_SSL_TRUSTSTORE_LOCATION: /certs/ca.crt
+      KAFKA_SSL_ENDPOINT_IDENTIFICATION_ALGORITHM: https
+      KAFKA_NUM_PARTITIONS: 6
+      KAFKA_LOG_RETENTION_HOURS: 168                  # 7 days of backlog absorbs spikes and outages
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+    volumes: ["./infra/certs:/certs:ro", "kafka:/var/lib/kafka/data"]
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    ports: ["8123:8123"]
+    volumes: ["./infra/clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql:ro", "clickhouse:/var/lib/clickhouse"]
+    ulimits: {nofile: {soft: 262144, hard: 262144}}
+
+  neo4j:
+    image: neo4j:5.23-community
+    ports: ["7474:7474", "7687:7687"]
+    environment:
+      NEO4J_AUTH: neo4j/sentinelgraph
+      NEO4J_server_memory_heap_max__size: 1G
+    volumes: ["neo4j:/data"]
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports: ["5432:5432"]
+    environment: {POSTGRES_USER: sg, POSTGRES_PASSWORD: sg, POSTGRES_DB: sg}
+    volumes: ["pg:/var/lib/postgresql/data"]
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports: ["9090:9090"]
+    volumes: ["./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    ports: ["3000:3000"]
+    environment: {GF_AUTH_ANONYMOUS_ENABLED: "true"}
+
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      SG_PROFILE: full
+      SG_KAFKA_BOOTSTRAP: kafka:9093
+      SG_KAFKA_CA: /certs/ca.crt
+      SG_KAFKA_CERT: /certs/client.crt
+      SG_KAFKA_KEY: /certs/client.key
+      SG_CLICKHOUSE_URL: http://clickhouse:8123
+      SG_NEO4J_URL: bolt://neo4j:7687
+      SG_PG_DSN: postgresql://sg:sg@postgres:5432/sg
+      SG_LLM_PROVIDER: ${SG_LLM_PROVIDER:-offline}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      SG_DEMO: "1"
+    volumes: ["./infra/certs:/certs:ro"]
+    depends_on: [kafka, clickhouse, neo4j, postgres]
+
+volumes: {kafka: {}, clickhouse: {}, neo4j: {}, pg: {}}
